@@ -71,9 +71,12 @@ Non-negotiable rules:
 - Established: E8 = icosian ring (rank-4 Z[phi]-module); icosahedral
   order forces phi; phi and the plastic number are the only morphic
   numbers; the 8-factor E8 theta factorization is PROVABLY IMPOSSIBLE.
+  Q1 is answered: the icosian theta equals
+  t0^4 + t1^4 + t2^4 + t3^4 + 12*t0*t1*t2*t3 (four rank-1 golden thetas);
+  a single four-factor product is impossible.
 - Open conjectures (never call them proved): N1 mass-ratio formula
   (2.3 ppb match, no mechanism); C2 Hilbert-modularity of the icosian
-  theta; Q1 coset-corrected factor structure.
+  theta.
 - Retired (never resurrect): alpha_G = 847*delta^8/(720*pi); "6 cosets
   of D5 in E8"; the April 2026 phase reports.
 - Canonical delta = alpha^2/(2*sqrt(2)) = 1.882720e-5. No other value.

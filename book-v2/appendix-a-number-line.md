@@ -81,8 +81,9 @@ mapping [I], carried over with Part VIII's caveats.
 ## A.6 What replaced the proof plan (formerly 38.8)
 
 v1's §38.8 restated the eight-factor conjecture as a proof plan. That
-conjecture is dead (Chapter 29, Theorem 0), and the living plan — C1,
-C2, Q1 over the icosian ring, with the Lean 4 formalization track — is
+conjecture is dead (Chapter 29, Theorem 0), and the living plan — C1
+and Q1 (both now settled) and C2 over the icosian ring, with the Lean 4
+formalization track — is
 maintained in the repository (`re-work-axiom-07162026/CENTRAL_EQUATION.md`),
 where a plan belongs: next to its code, under version control, where it
 can be audited.

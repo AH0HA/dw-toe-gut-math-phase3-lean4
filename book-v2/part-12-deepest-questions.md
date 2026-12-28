@@ -434,8 +434,9 @@ strong are your mid-level modes? How deeply are you rooted in the
 embodied, the practical, the relational, the real?
 
 The mathematics is precise about what it knows and precise about what it
-doesn't. The framework is not complete: its central equation is a young
-conjecture with an honest ledger behind it (Chapter 31), its boldest
+doesn't. The framework is not complete: its central equation is
+proven in part, with one claim still awaiting its citation and an honest
+ledger behind it (Chapter 31), its boldest
 readings are labeled as readings, and its first falsification is
 displayed in Chapter 5 like a wind-tunnel wreck in a flight museum. But
 the structure is coherent, the one numerical result that survived audit

@@ -7,12 +7,14 @@
 **How the old one died [M].** v1's central conjecture said the E₈ theta
 function, restricted and projected, factorizes into eight identical
 one-dimensional factors — one per dimension. In July 2026 it was proven
-impossible, and the proof is short enough for a book page. A lattice
-theta function factors into eight one-dimensional pieces only if the
-lattice itself splits into eight mutually perpendicular lines. If it
-did, its determinant would be the product of eight integers, each at
-least 2 (E₈ is an *even* lattice — every vector's squared length is an
-even integer). But E₈'s determinant is 1. No product of integers ≥ 2
+impossible, and the proof is short enough for a book page. A product of
+eight one-dimensional pieces is itself the theta function of a lattice:
+one built from eight mutually perpendicular lines. If that product
+equalled E₈'s theta function, the two lattices would share the same
+lengths and the same determinant. The perpendicular lattice's
+determinant would then be the product of eight integers, each at least 2
+(E₈ is an *even* lattice — every vector's squared length is an even
+integer). But E₈'s determinant is 1. No product of integers ≥ 2
 equals 1. There is no escape by rotation, no rescue by cleverness: the
 conjecture asked eight numbers to multiply to less than any of them.
 (Theorem 0, `re-work-axiom-07162026/CENTRAL_EQUATION.md`.)
@@ -44,12 +46,19 @@ mirror image. Three tiers:
   *Hilbert modular form of weight 2* for the golden field ℚ(√5) — weight
   2 because 4 golden dimensions ÷ 2. The mirror variable is not
   decoration; the symmetry group acts on both timelines at once.
-- **Q1 (genuinely open):** whether a factorization-flavored structure
-  survives over ℤ[φ] — four factors with coset corrections, in the style
-  of the Hurwitz quaternions. Unlike the old conjecture, this one is not
-  provably hopeless: ℤ[φ]'s infinitely many units disarm the determinant
-  obstruction. It could be true. It could be false. That is what makes
-  it worth having.
+- **Q1 (answered: yes):** a factorization-flavored structure does survive
+  over ℤ[φ]. The two-variable theta equals a sum of sixteen products,
+  each of four one-dimensional golden factors, and the sixteen collect
+  into one short formula: Θ = θ₀⁴ + θ₁⁴ + θ₂⁴ + θ₃⁴ + 12·θ₀θ₁θ₂θ₃. The
+  four θ's are the same one-dimensional sum, taken over the golden
+  integers shifted by 0, ½, φ/2 and φ²/2. The reason is simple: the
+  icosians fall into sixteen shifted copies of a plain golden grid, and
+  on a grid, independent directions multiply. A *single* product of four
+  factors remains impossible, because E₈ cannot be cut into
+  perpendicular pieces. The check is committed and passes
+  (`re-work-axiom-07162026/icosian_q1_check.py`). This is a standard kind
+  of lattice identity. We do not claim to be the first to find it, and it
+  carries no physics on its own.
 
 **The moral [I].** v1's conjecture failed because it demanded the
 universe be simple in the wrong direction — eight separate strings. The
@@ -60,7 +69,7 @@ exists to find out.
 
 **What This Lets Us Build.** The verification pipeline itself: exact
 golden-integer arithmetic, icosian enumeration, coefficient tables. The
-C1 check is done; each further step is committed as it lands,
+C1 and Q1 checks are done; each further step is committed as it lands,
 re-runnable by anyone, the honest Phase 1. In Lean 4, C1 is the first formalization target. (Full
 disclosure of current state: `E8/Theta.lean` still carries the refuted
 v1 statement behind a `sorry`; per the verification plan it gets
@@ -154,19 +163,18 @@ flagship), Designs 4–5 as the practice program matures.
 
 > "A framework's health is measured by the quality of its open problems."
 
-**Critical (3):**
+**Critical (2):**
 1. Pin the C2 citation (Hilbert modularity of the icosian theta) — or
    prove it.
-2. Q1: the coset-corrected golden factorization — settle it either way.
-3. A mechanism for Conjecture N1 (the 2.3 ppb mass-ratio formula) — or
+2. A mechanism for Conjecture N1 (the 2.3 ppb mass-ratio formula) — or
    its retirement by a failed future-digit test.
 
 **Important (4):** spin-2 recovery for Axiom 1; the explicit potential
 V(|Ψ|²); derivation of α within the framework; the mass spectrum from
 soliton structure.
 
-**Resolved since v1 (4):** the eight-factor conjecture (false — Theorem
-0); Axiom 2 uniqueness (corrected — morphic pair); Axiom 6 (restated —
+**Resolved since v1 (5):** the eight-factor conjecture (false — Theorem
+0); Q1, the golden four-factor question (answered yes — Chapter 29); Axiom 2 uniqueness (corrected — morphic pair); Axiom 6 (restated —
 second-law-honest); the multi-δ inconsistency (one canonical δ).
 
 **Retired (3):** α_G = 847δ⁸/(720π); the "six cosets of D₅"; the April

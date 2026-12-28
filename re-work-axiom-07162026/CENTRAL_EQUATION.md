@@ -10,13 +10,18 @@ factors").
 No formulation faithful to the E₈ lattice can factor its theta function
 into eight rank-1 theta factors.
 
-*Proof.* A lattice theta function factors into eight rank-1 factors only
-if the lattice is an orthogonal direct sum L = ℤv₁ ⊥ ⋯ ⊥ ℤv₈, in which
-case det L = ∏‖vᵢ‖². E₈ is even (every ‖v‖² is an even integer ≥ 2) and
-unimodular (det = 1), so 1 would have to be a product of eight integers
-≥ 2. Contradiction. Independently, E₈ is indecomposable, and orthogonal
-decompositions of definite lattices are unique (Eichler), so no hidden
-rotation evades the argument. ∎
+*Proof.* A product of eight rank-1 theta factors ∏ θ(a_k·τ) is itself
+the theta function of a lattice: the orthogonal sum M = ⟨a₁⟩ ⊥ ⋯ ⊥ ⟨a₈⟩.
+If that product equals Θ_{E₈}, then M and E₈ have the same squared
+lengths and the same determinant (a theta function determines the
+determinant, through its behaviour as τ → 0). E₈ is even, so every a_k is
+an even integer ≥ 2. E₈ is unimodular, so ∏ a_k = det M = 1. But a
+product of eight integers ≥ 2 is not 1. Contradiction. ∎
+
+*Repair (2026-12-28):* the July version went straight from "the theta
+function factors" to "the lattice splits". Different lattices can share a
+theta function, so that step needed the argument above. The theorem is
+unchanged.
 
 (For the specific finite-sum statement that was formalized in
 `E8/Theta.lean`, there is an even simpler refutation by cusp values —
@@ -89,21 +94,37 @@ modular forms for ℚ(√5) go back to Hirzebruch's school; theta series of
 before the claim is promoted to "known." **Action item: literature
 check.**
 
-**Question Q1 (the honest replacement for "factorization").** Does the
-rank-4 norm form of 𝕀 over ℤ[φ] admit a decomposition into rank-1 pieces
-plus controlled coset corrections — i.e., a Hurwitz-style identity
+**Theorem Q1 (answered: yes — the replacement for "factorization").**
+For c ∈ {0, ½, φ/2, φ²/2} define the rank-1 golden theta
 
-    Θ_𝕀 = Σ_{cosets c} ∏_{k=1}^{4} θ_c,k(τ₁, τ₂; ℤ[φ]) ?
+    θ_c(τ₁, τ₂) := Σ_{y ∈ c + ℤ[φ]} exp( 2πi ( y²·τ₁ + σ(y)²·τ₂ ) ),
 
-Notes for whoever attacks this: (i) the naive 4-factor splitting fails
-for the maximal order 𝕀 itself, for the same reason the Hurwitz
-quaternions are not ℤ⁴ — but the Hurwitz theta *is* expressible as a
-finite sum of product terms over Lipschitz cosets, and the analogous
-structure over ℤ[φ] is a well-posed, finitely-checkable question;
-(ii) unlike ℤ, the ring ℤ[φ] has infinitely many units (±φⁿ), with
-totally positive units φ²ⁿ, so determinant obstructions of the Theorem-0
-type do **not** immediately kill rank-1 pieces here — the question is
-genuinely open rather than provably hopeless.
+and write θ₀, θ₁, θ₂, θ₃ for the four in that order. Then
+
+    Θ_𝕀 = θ₀⁴ + θ₁⁴ + θ₂⁴ + θ₃⁴ + 12·θ₀θ₁θ₂θ₃.
+
+*Proof.* Let L = ℤ[φ]⟨1, i, j, k⟩ ⊂ 𝕀. On L and its translates the norm
+is a sum of four squares, N(x) = x₀² + x₁² + x₂² + x₃², so the sum over
+any one coset of L is a product of four rank-1 thetas. 𝕀 is a union of
+exactly 16 cosets of L. One is L itself, three have all four shifts
+equal and nonzero, and twelve use each of the four shifts once. Adding
+the 16 products gives the formula. ∎
+
+*Verified:* `icosian_q1_check.py`, output in `icosian_q1_check.out`. It
+finds the 16 cosets and their types exactly, and compares both sides on
+35 two-variable coefficients covering 56,881 icosians. On the golden line
+of Claim C1 the formula gives E₄.
+
+*What is still impossible:* a single product of four rank-1 thetas over
+ℤ[φ]. On the golden line it would be the theta function of an orthogonal
+sum of four rank-2 lattices with only even squared lengths and
+determinant 1. That lattice would have to be E₈, and E₈ is not an
+orthogonal sum. (The July version called Q1 open and said the units of
+ℤ[φ] disarm this obstruction. They do not.)
+
+*Scope:* this is a standard kind of identity, a theta function read off
+from a code (here a length-4 code over ℤ[φ]/2 = 𝔽₄). No claim of novelty
+is made, and it carries no physical content by itself.
 
 ## What replaces δ
 
@@ -128,8 +149,8 @@ here; natural multiplicities are 4 and 2.
    over totally positive elements of ℤ[φ] up to units). First evidence:
    the count of icosians of norm ν equals 120·σ₁(ν) for all 34 norms
    reached by `icosian_c1_check.py`. This is a finite check, not a proof.
-5. Explore Q1: attempt coset decompositions over sublattices of the form
-   ℤ[φ]-diagonal; record which corrections appear.
+5. Q1: decompose over the diagonal sublattice ℤ[φ]⟨1, i, j, k⟩.
+   **Done** (`icosian_q1_check.py`).
 
 Every step is a finite computation with exact arithmetic in ℤ[φ]
 (represent a + bφ as integer pairs; no floating point anywhere). Each

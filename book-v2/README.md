@@ -48,7 +48,8 @@ July 2026 audit (`RECONCILIATION.md`, `../re-work-axiom-07162026/`).
    protector).
 2. Verification queue (content unblocks, book does not wait): the
    φ-profile → 1/r² quantum-potential check; the C2 literature pin.
-   (Done: C1, `../re-work-axiom-07162026/icosian_c1_check.py`.)
+   (Done: C1 and Q1, `../re-work-axiom-07162026/icosian_c1_check.py` and
+   `icosian_q1_check.py`.)
 3. Ch. 33: the "1,512" returns only with a sourced derivation.
 4. Proofread pass for register-tag consistency once the author's
    review lands.

@@ -34,6 +34,10 @@ for kids, (4) a 24/7 multi-agent Discord workroom driving all of it.
 - C1: the icosian theta gives E₄ on τ₁ = (φ/√5)τ, τ₂ = (φ⁻¹/√5)τ. NOT on
   the plain diagonal τ₁ = τ₂ (that version, printed July 2026, is false).
   Check: `re-work-axiom-07162026/icosian_c1_check.py`.
+- Q1 (answered, yes): Θ_𝕀 = θ₀⁴ + θ₁⁴ + θ₂⁴ + θ₃⁴ + 12·θ₀θ₁θ₂θ₃, with θ_c
+  the rank-1 golden thetas on shifts 0, ½, φ/2, φ²/2. A SINGLE 4-factor
+  product is impossible. Standard lattice math; no physics content.
+  Check: `re-work-axiom-07162026/icosian_q1_check.py`.
 - H₃/H₄ are defined over ℤ[φ]: icosahedral order *forces* φ (Axiom 2a).
 - φ and the plastic number ρ ≈ 1.3247 are the only two morphic numbers;
   φ is unique only for nearest-rung heterodyne closure.
@@ -45,7 +49,6 @@ for kids, (4) a 24/7 multi-agent Discord workroom driving all of it.
 - N1: m_p/m_e = 6π⁵(1 + α²/2√2) — matches CODATA to 2.3 ppb; no mechanism.
 - C2: the two-variable icosian theta is a weight-2 Hilbert modular form
   for ℚ(√5) — believed known, citation not yet pinned.
-- Q1: coset-corrected 4-factor structure over ℤ[φ] — genuinely open.
 
 **Retired/false (do not resurrect):**
 - α_G = 847δ⁸/(720π) (fails own accuracy claim; exponent 8 orphaned).
@@ -90,6 +93,7 @@ re-work-axiom-07162026/    The re-foundation (START HERE):
   NUMERICAL_AUDIT.md         reproducible numbers behind every verdict
   audit.py                   reproduces all audit numbers (stdlib only)
   icosian_c1_check.py/.out   exact check of Claim C1 + its output
+  icosian_q1_check.py/.out   exact check of Theorem Q1 + its output
   EXPERIMENTS.md             blinded φ-vs-control device/bench designs
   README.md                  chapter-impact map for revising the book
   WORKROOM_CHARTER.md        Discord multi-agent room: roles, protocol,
@@ -99,7 +103,8 @@ re-work-axiom-07162026/    The re-foundation (START HERE):
 ## Workstreams
 
 - **A. Math/Lean:** next milestones in `CENTRAL_EQUATION.md` §Verification
-  plan — C1 check is done (`icosian_c1_check.py`); next, C2
+  plan — C1 and Q1 are done (`icosian_c1_check.py`,
+  `icosian_q1_check.py`); next, C2
   literature pin, then restate `E8/Theta.lean`.
 - **B. Content (YouTube/TikTok):** clip seeds + production rules in
   `WORKROOM_CHARTER.md`. Every script tags its register; no medical

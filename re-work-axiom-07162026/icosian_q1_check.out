@@ -1,0 +1,8 @@
+unit icosians: 120   cosets of the diagonal sublattice: 16
+coset types: {'t0*t0*t0*t0': 1, 't0*t1*t2*t3': 12, 't1*t1*t1*t1': 1, 't2*t2*t2*t2': 1, 't3*t3*t3*t3': 1}
+exactly t0^4 + t1^4 + t2^4 + t3^4 + 12*t0*t1*t2*t3: True
+
+two-variable coefficients compared: 35   icosians counted: 56881
+Q1 identity: PASS
+on the golden line (Claim C1): {0: 1, 1: 240, 2: 2160, 3: 6720, 4: 17520, 5: 30240}
+equals E4: PASS
