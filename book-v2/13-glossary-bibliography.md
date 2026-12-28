@@ -104,6 +104,7 @@ incarnation via the Galois mirror.
   k-tuple conjecture.
 - Montgomery, H. / Odlyzko, A. — the pair-correlation and numerical work
   identifying GUE statistics in Riemann zero spacings (Appendix A.3).
+  Montgomery's theorem assumes the Riemann hypothesis.
 - Scheffer, M., et al. (2009). "Early-warning signals for critical
   transitions." *Nature* 461, 53–59. — The measured form of Chapter 20's
   fourth symptom.

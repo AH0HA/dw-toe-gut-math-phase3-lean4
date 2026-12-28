@@ -31,6 +31,9 @@ for kids, (4) a 24/7 multi-agent Discord workroom driving all of it.
 
 **Established (theorem-grade):**
 - E₈ ≅ icosian ring: free rank-4 ℤ[φ]-module; Θ_{E₈} = E₄ (Eisenstein).
+- C1: the icosian theta gives E₄ on τ₁ = (φ/√5)τ, τ₂ = (φ⁻¹/√5)τ. NOT on
+  the plain diagonal τ₁ = τ₂ (that version, printed July 2026, is false).
+  Check: `re-work-axiom-07162026/icosian_c1_check.py`.
 - H₃/H₄ are defined over ℤ[φ]: icosahedral order *forces* φ (Axiom 2a).
 - φ and the plastic number ρ ≈ 1.3247 are the only two morphic numbers;
   φ is unique only for nearest-rung heterodyne closure.
@@ -86,6 +89,7 @@ re-work-axiom-07162026/    The re-foundation (START HERE):
   CENTRAL_EQUATION.md        Theorem 0 + icosian replacement + verify plan
   NUMERICAL_AUDIT.md         reproducible numbers behind every verdict
   audit.py                   reproduces all audit numbers (stdlib only)
+  icosian_c1_check.py/.out   exact check of Claim C1 + its output
   EXPERIMENTS.md             blinded φ-vs-control device/bench designs
   README.md                  chapter-impact map for revising the book
   WORKROOM_CHARTER.md        Discord multi-agent room: roles, protocol,
@@ -95,8 +99,8 @@ re-work-axiom-07162026/    The re-foundation (START HERE):
 ## Workstreams
 
 - **A. Math/Lean:** next milestones in `CENTRAL_EQUATION.md` §Verification
-  plan — exact ℤ[φ] arithmetic, icosian enumeration, C1 numeric check,
-  C2 literature pin, then restate `E8/Theta.lean`.
+  plan — C1 check is done (`icosian_c1_check.py`); next, C2
+  literature pin, then restate `E8/Theta.lean`.
 - **B. Content (YouTube/TikTok):** clip seeds + production rules in
   `WORKROOM_CHARTER.md`. Every script tags its register; no medical
   claims; conjectures presented as open mysteries (that's the better

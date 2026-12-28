@@ -37,28 +37,47 @@ N(x) = x x̄, which takes totally positive values on 𝕀 \ {0}, and let
 σ: ℚ(√5) → ℚ(√5) be the Galois conjugation φ ↦ 1 − φ.
 
 **Known theorem (Conway–Sloane, SPLAG §8.2; Moody–Patera; used by
-Elser–Sloane 1987).** The icosian ring, equipped with the trace form
-Q(x) = N(x) + σ(N(x)) (up to standard normalization, to be pinned exactly
-in the Lean formalization), is isometric to the E₈ lattice. In other
-words: **E₈ is a free ℤ[φ]-module of rank 4**, and the "internal space"
-of the icosahedral cut-and-project scheme is the Galois conjugate — not a
-tunable parameter.
+Elser–Sloane 1987).** The icosian ring, equipped with the twisted trace
+form
+
+    ‖x‖² = 2·Q(x),   Q(x) = (φ·N(x) − σ(φ·N(x))) / √5,
+
+is isometric to the E₈ lattice. Concretely, if N(x) = a + bφ then
+Q(x) = a + b. In other words: **E₈ is a free ℤ[φ]-module of rank 4**, and
+the "internal space" of the icosahedral cut-and-project scheme is the
+Galois conjugate — not a tunable parameter.
+
+The twist φ/√5 is essential, not a normalization. The plain trace
+N(x) + σ(N(x)) = 2a + b gives a different lattice, with 120 shortest
+vectors instead of 240.
 
 **Definition (the central object).** The two-variable icosian theta:
 
     Θ_𝕀(τ₁, τ₂) := Σ_{x ∈ 𝕀} exp( 2πi ( N(x)·τ₁ + σ(N(x))·τ₂ ) ),
     τ₁, τ₂ in the upper half-plane.
 
-Convergence is immediate: Q(x) = N(x) + σN(x) → ∞ realizes the E₈ norm,
-and both exponents contribute decay.
+Convergence is immediate: N(x) and σ(N(x)) are both positive for x ≠ 0,
+so both exponents contribute decay.
 
-**Claim C1 (theorem grade — diagonal specialization).**
+**Claim C1 (theorem grade — golden-line specialization).**
 
-    Θ_𝕀(τ, τ) = Θ_{E₈}(τ) = E₄(τ),
+    Θ_𝕀( (φ/√5)·τ, (φ⁻¹/√5)·τ ) = Θ_{E₈}(τ) = E₄(τ),
 
-the weight-4 Eisenstein series. This is immediate from the isometry above
-and is the exact statement that "the 8-dimensional theta descends to a
-4-dimensional arithmetic object over ℚ(√5)."
+the weight-4 Eisenstein series. The two variables run in the fixed ratio
+τ₁/τ₂ = φ². (Both multipliers are positive: φ⁻¹/√5 = σ(φ/√5).) This is
+immediate from the isometry above and is the exact statement that "the
+8-dimensional theta descends to a 4-dimensional arithmetic object over
+ℚ(√5)."
+
+*Verified:* `icosian_c1_check.py`, output in `icosian_c1_check.out`. The
+script computes the Gram matrix of the twisted form exactly and finds it
+integral, even, positive definite, with determinant 1. E₈ is the only
+such lattice in rank 8, so C1 holds for every coefficient. Direct counts
+agree through five shells: 240, 2160, 6720, 17520, 30240.
+
+*Correction (2026-12-28):* the July version of this file stated C1 on the
+plain diagonal, Θ_𝕀(τ, τ) = E₄(τ). That is false: Θ_𝕀(τ, τ) =
+1 + 120q² + 240q³ + 600q⁴ + …
 
 **Claim C2 (believed known — modularity).** Θ_𝕀 is a Hilbert modular form
 of weight 2 for the Hilbert modular group of ℚ(√5) (with the appropriate
@@ -97,15 +116,18 @@ here; natural multiplicities are 4 and 2.
 
 ## Verification plan (honest Phase 1, replacing the fabricated one)
 
-1. Enumerate icosians shell-by-shell by trace norm Q ≤ B (finite,
+1. Enumerate icosians shell-by-shell by twisted trace Q ≤ B (finite,
    unambiguous — no projections, no windows, no tolerances).
 2. For each x record the pair (N(x), σN(x)) ∈ ℤ[φ]² and build the
    two-variable coefficient table of Θ_𝕀.
-3. Check C1: diagonal coefficients must reproduce E₄ = 1 + 240q + 2160q²
-   + 6720q³ + …
+3. Check C1: coefficients along the golden line τ₁ = (φ/√5)τ,
+   τ₂ = (φ⁻¹/√5)τ must reproduce E₄ = 1 + 240q + 2160q² + 6720q³ + …
+   **Done** (`icosian_c1_check.py`).
 4. Check C2 numerically: compare against the q-expansion of the weight-2
    Hilbert Eisenstein series for ℚ(√5) (coefficients are divisor sums
-   over totally positive elements of ℤ[φ] up to units).
+   over totally positive elements of ℤ[φ] up to units). First evidence:
+   the count of icosians of norm ν equals 120·σ₁(ν) for all 34 norms
+   reached by `icosian_c1_check.py`. This is a finite check, not a proof.
 5. Explore Q1: attempt coset decompositions over sublattices of the form
    ℤ[φ]-diagonal; record which corrections appear.
 

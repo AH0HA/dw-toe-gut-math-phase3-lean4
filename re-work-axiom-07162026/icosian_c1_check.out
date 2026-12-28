@@ -1,0 +1,15 @@
+unit icosians: 120   Z-rank of the icosian ring: 8
+
+--- Is the twisted form E8? ---
+integral: True   even: True   positive definite: True   det: 1
+even unimodular of rank 8, hence isometric to E8 (uniqueness): True
+
+--- Coefficients ---
+twisted theta: {0: 1, 1: 240, 2: 2160, 3: 6720, 4: 17520, 5: 30240}
+E4           : {0: 1, 1: 240, 2: 2160, 3: 6720, 4: 17520, 5: 30240}
+C1 corrected, tau1=(phi/sqrt5)tau, tau2=(phi^-1/sqrt5)tau: PASS
+plain-diagonal theta: {0: 1, 2: 120, 3: 240, 4: 600, 5: 1440}
+C1 as first printed, tau1=tau2=tau: FAIL (not E4)
+
+--- Side check for C2 (finite evidence, not a proof) ---
+norms tested: 34   icosians of norm nu = 120*sigma_1(nu): all match

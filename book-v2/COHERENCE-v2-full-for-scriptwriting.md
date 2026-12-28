@@ -54,7 +54,8 @@ it," never as established science.
 
 **Open / conjectural — present as mysteries, labeled:**
 - N1: m_p/m_e = 6π⁵(1 + α²/2√2), matches to ~2.3 ppb, no known mechanism.
-- The icosian two-variable theta (C1 diagonal = E₄ is solid; C2
+- The icosian two-variable theta (C1 is solid: it gives E₄ along the
+  golden line τ₁ = (φ/√5)τ, τ₂ = (φ⁻¹/√5)τ, never at τ₁ = τ₂; C2
   Hilbert-modularity is believed-known, citation pending; Q1 open).
 - All the Chapter 30 experiments (φ-resonator, seed germination, etc.)
   are DESIGNED, not yet run. Never say a result exists.
@@ -1563,10 +1564,14 @@ two-variable icosian theta: sum over every icosian x, with the quantity
 e^{2πi(N(x)·τ₁ + N̄(x)·τ₂)}, where N(x) is the golden norm and N̄ its
 mirror image. Three tiers:
 
-- **C1 (theorem-grade):** on the diagonal τ₁ = τ₂ = τ this reproduces
-  the classical E₈ theta function E₄ — the eight-dimensional story heard
-  in four golden dimensions. First verification target; finite,
-  exact-arithmetic, no tolerances.
+- **C1 (theorem-grade, corrected):** along the golden line
+  τ₁ = (φ/√5)·τ, τ₂ = (φ⁻¹/√5)·τ — the two clocks running in the fixed
+  ratio φ² — this reproduces the classical E₈ theta function E₄ exactly:
+  the eight-dimensional story heard in four golden dimensions. The check
+  is committed and passes, in exact arithmetic with no tolerances
+  (`re-work-axiom-07162026/icosian_c1_check.py`). An earlier draft of
+  this edition printed the plain diagonal τ₁ = τ₂, which is wrong: it
+  finds 120 shortest vectors where E₈ has 240.
 - **C2 (believed known, citation pending):** the two-variable theta is a
   *Hilbert modular form of weight 2* for the golden field ℚ(√5) — weight
   2 because 4 golden dimensions ÷ 2. The mirror variable is not
@@ -1586,12 +1591,12 @@ being the mirror's. Whether that is physics or only beauty, Chapter 30
 exists to find out.
 
 **What This Lets Us Build.** The verification pipeline itself: exact
-golden-integer arithmetic, icosian enumeration, coefficient tables —
-each step committed as it lands, re-runnable by anyone, the honest
-Phase 1. In Lean 4, C1 is the first formalization target. (Full
+golden-integer arithmetic, icosian enumeration, coefficient tables. The
+C1 check is done; each further step is committed as it lands,
+re-runnable by anyone, the honest Phase 1. In Lean 4, C1 is the first formalization target. (Full
 disclosure of current state: `E8/Theta.lean` still carries the refuted
 v1 statement behind a `sorry`; per the verification plan it gets
-*restated* — not proved — once the numeric checks land. The book does
+*restated* — not proved — once the remaining numeric checks land. The book does
 not claim work that hasn't happened; that is rather the point of it.)
 
 ---
@@ -1601,7 +1606,7 @@ not claim work that hasn't happened; that is rather the point of it.)
 > "The Wrights didn't wait for aerodynamics. They built a wind tunnel.
 > This is ours."
 
-Five experiments, upgraded from v1's list with the one ingredient that
+Six experiments, upgraded from v1's list with the one ingredient that
 makes results mean something: **blinding**. Full protocols live in
 `re-work-axiom-07162026/EXPERIMENTS.md`; this chapter is their book-form.
 
@@ -2214,8 +2219,13 @@ v1 read the zero-gap distribution as a "φ-tuned ground-state rhythm with
 gaps are one of the most celebrated stories adjacent to physics — they
 match **random matrix theory (GUE)**, the same statistics as heavy-atom
 energy levels: proved by Montgomery for restricted correlations,
-verified to astonishing precision in Odlyzko's computations, and
-conjectured in full. (Replacing the φ-myth with an overstated GUE-myth
+assuming the Riemann hypothesis; verified to astonishing precision in
+Odlyzko's computations; and conjectured in full. A computer-checked
+proof of the Riemann hypothesis was announced in November 2026 and, as
+of December 2026, had not yet appeared in a journal. If it stands,
+Montgomery's restricted result no longer needs its assumption. The full
+GUE law, the twin prime and Goldbach conjectures, and any φ-pattern in
+the zeros would all remain unproven. (Replacing the φ-myth with an overstated GUE-myth
 would miss the whole point of this appendix.) There is real, deep resonance
 between the zeros and physical spectra; it runs through GUE, not through
 φ. The appendix now tells the true story, which is better than the
@@ -2357,6 +2367,7 @@ incarnation via the Galois mirror.
   k-tuple conjecture.
 - Montgomery, H. / Odlyzko, A. — the pair-correlation and numerical work
   identifying GUE statistics in Riemann zero spacings (Appendix A.3).
+  Montgomery's theorem assumes the Riemann hypothesis.
 - Scheffer, M., et al. (2009). "Early-warning signals for critical
   transitions." *Nature* 461, 53–59. — The measured form of Chapter 20's
   fourth symptom.

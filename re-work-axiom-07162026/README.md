@@ -14,6 +14,7 @@ mathematics, the register-separable interpretive content).
 |---|---|
 | `AXIOMS_V2.md` | The six axioms restated in three registers ([M] math / [P] physics / [I] interpretation) |
 | `CENTRAL_EQUATION.md` | Theorem 0 (old conjecture impossible) + the icosian replacement (Θ_𝕀 over ℤ[φ], Claims C1/C2, Question Q1) + verification plan |
+| `icosian_c1_check.py` / `.out` | Exact check of Claim C1 (corrected December 2026) and its committed output |
 | `NUMERICAL_AUDIT.md` | The reproducible numbers behind every verdict |
 | `audit.py` | Reproduces every number in the audit (pure Python 3, no deps) |
 | `EXPERIMENTS.md` | Blinded experimental designs for the device/bench program |

@@ -55,8 +55,13 @@ v1 read the zero-gap distribution as a "φ-tuned ground-state rhythm with
 gaps are one of the most celebrated stories adjacent to physics — they
 match **random matrix theory (GUE)**, the same statistics as heavy-atom
 energy levels: proved by Montgomery for restricted correlations,
-verified to astonishing precision in Odlyzko's computations, and
-conjectured in full. (Replacing the φ-myth with an overstated GUE-myth
+assuming the Riemann hypothesis; verified to astonishing precision in
+Odlyzko's computations; and conjectured in full. A computer-checked
+proof of the Riemann hypothesis was announced in November 2026 and, as
+of December 2026, had not yet appeared in a journal. If it stands,
+Montgomery's restricted result no longer needs its assumption. The full
+GUE law, the twin prime and Goldbach conjectures, and any φ-pattern in
+the zeros would all remain unproven. (Replacing the φ-myth with an overstated GUE-myth
 would miss the whole point of this appendix.) There is real, deep resonance
 between the zeros and physical spectra; it runs through GUE, not through
 φ. The appendix now tells the true story, which is better than the

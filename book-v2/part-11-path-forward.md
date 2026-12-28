@@ -32,10 +32,14 @@ two-variable icosian theta: sum over every icosian x, with the quantity
 e^{2πi(N(x)·τ₁ + N̄(x)·τ₂)}, where N(x) is the golden norm and N̄ its
 mirror image. Three tiers:
 
-- **C1 (theorem-grade):** on the diagonal τ₁ = τ₂ = τ this reproduces
-  the classical E₈ theta function E₄ — the eight-dimensional story heard
-  in four golden dimensions. First verification target; finite,
-  exact-arithmetic, no tolerances.
+- **C1 (theorem-grade, corrected):** along the golden line
+  τ₁ = (φ/√5)·τ, τ₂ = (φ⁻¹/√5)·τ — the two clocks running in the fixed
+  ratio φ² — this reproduces the classical E₈ theta function E₄ exactly:
+  the eight-dimensional story heard in four golden dimensions. The check
+  is committed and passes, in exact arithmetic with no tolerances
+  (`re-work-axiom-07162026/icosian_c1_check.py`). An earlier draft of
+  this edition printed the plain diagonal τ₁ = τ₂, which is wrong: it
+  finds 120 shortest vectors where E₈ has 240.
 - **C2 (believed known, citation pending):** the two-variable theta is a
   *Hilbert modular form of weight 2* for the golden field ℚ(√5) — weight
   2 because 4 golden dimensions ÷ 2. The mirror variable is not
@@ -55,12 +59,12 @@ being the mirror's. Whether that is physics or only beauty, Chapter 30
 exists to find out.
 
 **What This Lets Us Build.** The verification pipeline itself: exact
-golden-integer arithmetic, icosian enumeration, coefficient tables —
-each step committed as it lands, re-runnable by anyone, the honest
-Phase 1. In Lean 4, C1 is the first formalization target. (Full
+golden-integer arithmetic, icosian enumeration, coefficient tables. The
+C1 check is done; each further step is committed as it lands,
+re-runnable by anyone, the honest Phase 1. In Lean 4, C1 is the first formalization target. (Full
 disclosure of current state: `E8/Theta.lean` still carries the refuted
 v1 statement behind a `sorry`; per the verification plan it gets
-*restated* — not proved — once the numeric checks land. The book does
+*restated* — not proved — once the remaining numeric checks land. The book does
 not claim work that hasn't happened; that is rather the point of it.)
 
 ---
@@ -70,7 +74,7 @@ not claim work that hasn't happened; that is rather the point of it.)
 > "The Wrights didn't wait for aerodynamics. They built a wind tunnel.
 > This is ours."
 
-Five experiments, upgraded from v1's list with the one ingredient that
+Six experiments, upgraded from v1's list with the one ingredient that
 makes results mean something: **blinding**. Full protocols live in
 `re-work-axiom-07162026/EXPERIMENTS.md`; this chapter is their book-form.
 
